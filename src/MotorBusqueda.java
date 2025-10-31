@@ -5,12 +5,66 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Comparator;
-import java.util.ArrayList;
+import java.io.*;
+import java.util.logging.Logger;
+import java.util.logging.FileHandler;
+import java.util.logging.SimpleFormatter;
 
 public class MotorBusqueda {
+    private static final Logger LOGGER = Logger.getLogger(MotorBusqueda.class.getName());
+
     private List<Libro> libros;
     private final String RUTA_ARCHIVO = "src/books/books.txt";
     private final  String ARCHIVO_SERIALIZACION = "biblioteca.dat";
+
+    public boolean cargarEstado() {
+        File archivo = new File(ARCHIVO_SERIALIZACION);
+
+        if (!archivo.exists()) {
+            LOGGER.info("Archivo de estado no encontrado. Se cargará desde books.txt.");
+            return false;
+        }
+
+        LOGGER.info("Iniciando la carga del estado previamente guardado.");
+
+        try (ObjectInputStream ois = new ObjectInputStream(
+                new FileInputStream(ARCHIVO_SERIALIZACION))) {
+
+
+            this.libros = (List<Libro>) ois.readObject();
+
+            System.out.println(" Estado de la biblioteca restaurado con éxito desde: " + ARCHIVO_SERIALIZACION);
+            LOGGER.info("Estado de la biblioteca restaurado con " + this.libros.size() + " libros.");
+            return true;
+
+        } catch (IOException | ClassNotFoundException e) {
+
+            System.err.println(" ERROR al cargar el estado: " + e.getMessage());
+            LOGGER.severe("Error durante la carga del estado: " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Guarda el estado actual de la lista de libros en un archivo usando serialización.
+     */
+    public void guardarEstado() {
+        LOGGER.info("Iniciando el guardado del estado de la biblioteca.");
+
+        try (ObjectOutputStream oos = new ObjectOutputStream(
+                new FileOutputStream(ARCHIVO_SERIALIZACION))) {
+
+
+            oos.writeObject(this.libros);
+
+            System.out.println("Estado de la biblioteca guardado con éxito en: " + ARCHIVO_SERIALIZACION);
+            LOGGER.info("Estado de la biblioteca guardado (" + this.libros.size() + " libros).");
+
+        } catch (IOException e) {
+            System.err.println(" ERROR al guardar el estado: " + e.getMessage());
+            LOGGER.severe("Error durante el guardado del estado: " + e.getMessage());
+        }
+    }
 
     public void mostrarLibros(List<Libro> lista) {
         if (lista.isEmpty()) {
@@ -26,6 +80,7 @@ public class MotorBusqueda {
     }
 
     public void bubbleSort(Comparator<Libro> comparador) {
+        LOGGER.info("Inicio de la ordenación de libros con Bubble Sort.");
         int n = libros.size();
         boolean intercambio;
 
@@ -54,16 +109,32 @@ public class MotorBusqueda {
             
         }
         System.out.println("La lista de libros ha sido ordenada.");
+        LOGGER.info("Ordenación de libros finalizada. Total de libros: " + libros.size());
     }
     public MotorBusqueda() {
 
-
+        configurarLogger();
 
         this.libros = new ArrayList<>();
+        boolean estadoCargado = cargarEstado();
+        if (!estadoCargado) {
         cargarLibrosDesdeArchivo();
-
-
+        }
+        LOGGER.info("Sistema de Motor de Búsqueda inicializado. Libros totales: " + libros.size());
     }
+    private void configurarLogger() {
+        try {
+            FileHandler fh = new FileHandler("auditoria_log.txt", true);
+            fh.setFormatter(new SimpleFormatter());
+            LOGGER.addHandler(fh);
+            LOGGER.setLevel(java.util.logging.Level.INFO);
+        } catch (IOException e) {
+            System.err.println("Error al configurar el archivo de registro. El logging puede fallar.");
+            LOGGER.severe("Error al configurar FileHandler: " + e.getMessage());
+        }
+    }
+
+
 
 
     private void cargarLibrosDesdeArchivo() {
@@ -114,6 +185,7 @@ public class MotorBusqueda {
 
 
         String claveBusqueda = keyword.toLowerCase().trim();
+        LOGGER.info("Búsqueda iniciada. Palabra clave: '" + keyword + "'.");
 
 
         if (claveBusqueda.isEmpty()) {
@@ -136,7 +208,9 @@ public class MotorBusqueda {
             }
         }
 
+        LOGGER.info("Búsqueda finalizada. Encontrados: " + resultados.size() + " libros.");
         return resultados;
+
 
 
     }}
