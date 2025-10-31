@@ -1,0 +1,18 @@
+Oct 31, 2025 11:57:00 AM MotorBusqueda configurarLogger
+INFO: Archivo de estado no encontrado. Se cargará desde books.txt.
+Oct 31, 2025 11:57:00 AM MotorBusqueda cargarLibrosDesdeArchivo
+INFO: Carga inicial finalizada. Total de libros: 5
+Oct 31, 2025 11:57:00 AM MotorBusqueda <init>
+INFO: Sistema de Motor de Búsqueda inicializado. Libros totales: 5
+
+// Después de que el usuario elige la opción 3 (Ordenar)
+Oct 31, 2025 11:58:00 AM MotorBusqueda bubbleSort
+INFO: Inicio de la ordenación de libros con Bubble Sort.
+Oct 31, 2025 11:58:00 AM MotorBusqueda bubbleSort
+INFO: Ordenación de libros finalizada. Total de libros: 5
+
+// Después de que el usuario elige la opción 2 (Buscar)
+Oct 31, 2025 11:59:00 AM MotorBusqueda buscarLibros
+INFO: Búsqueda iniciada. Palabra clave: 'gabriel'.
+Oct 31, 2025 11:59:00 AM MotorBusqueda buscarLibros
+INFO: Búsqueda finalizada. Encontrados: 1 libros.
