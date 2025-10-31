@@ -1,0 +1,32 @@
+oct 31, 2025 12:34:16 P. M. MotorBusqueda cargarEstado
+INFORMACIÓN: Archivo de estado no encontrado. Se cargará desde books.txt.
+oct 31, 2025 12:34:16 P. M. MotorBusqueda <init>
+INFORMACIÓN: Sistema de Motor de Búsqueda inicializado. Libros totales: 5
+oct 31, 2025 12:34:29 P. M. MotorBusqueda bubbleSort
+INFORMACIÓN: Inicio de la ordenación de libros con Bubble Sort.
+oct 31, 2025 12:34:29 P. M. MotorBusqueda bubbleSort
+INFORMACIÓN: Ordenación de libros finalizada. Total de libros: 5
+oct 31, 2025 12:38:02 P. M. MotorBusqueda buscarLibros
+INFORMACIÓN: Búsqueda iniciada. Palabra clave: 'quijote'.
+oct 31, 2025 12:38:02 P. M. MotorBusqueda buscarLibros
+INFORMACIÓN: Búsqueda finalizada. Encontrados: 1 libros.
+oct 31, 2025 12:38:08 P. M. MotorBusqueda buscarLibros
+INFORMACIÓN: Búsqueda iniciada. Palabra clave: 'hol'.
+oct 31, 2025 12:38:08 P. M. MotorBusqueda buscarLibros
+INFORMACIÓN: Búsqueda finalizada. Encontrados: 0 libros.
+oct 31, 2025 12:49:41 P. M. MotorBusqueda cargarEstado
+INFORMACIÓN: Archivo de estado no encontrado. Se cargará desde books.txt.
+oct 31, 2025 12:49:41 P. M. MotorBusqueda <init>
+INFORMACIÓN: Sistema de Motor de Búsqueda inicializado. Libros totales: 5
+oct 31, 2025 12:49:50 P. M. MotorBusqueda buscarLibros
+INFORMACIÓN: Búsqueda iniciada. Palabra clave: 'QUIJOTE'.
+oct 31, 2025 12:49:50 P. M. MotorBusqueda buscarLibros
+INFORMACIÓN: Búsqueda finalizada. Encontrados: 1 libros.
+oct 31, 2025 12:50:01 P. M. MotorBusqueda guardarEstado
+INFORMACIÓN: Iniciando el guardado del estado de la biblioteca.
+oct 31, 2025 12:50:01 P. M. MotorBusqueda guardarEstado
+INFORMACIÓN: Estado de la biblioteca guardado (5 libros).
+oct 31, 2025 12:50:12 P. M. MotorBusqueda guardarEstado
+INFORMACIÓN: Iniciando el guardado del estado de la biblioteca.
+oct 31, 2025 12:50:12 P. M. MotorBusqueda guardarEstado
+INFORMACIÓN: Estado de la biblioteca guardado (5 libros).

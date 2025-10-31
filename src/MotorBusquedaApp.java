@@ -56,9 +56,11 @@ public class MotorBusquedaApp {
                         motor.mostrarLibros(motor.getLibros());
                         break;
                     case 4:
-                        System.out.println("Función de Guardar Estado (Paso 6) no implementada todavía.");
+                        motor.guardarEstado();
                         break;
                     case 0:
+                        System.out.println("Guardando estado antes de salir...");
+                        motor.guardarEstado();
                         System.out.println("\n¡Gracias por usar el Motor de Búsqueda! Saliendo...");
                         break;
                     default:
